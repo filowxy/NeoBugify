@@ -17,15 +17,15 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class MthMixin {
     @Shadow @Final public static float TWO_PI;
 
-    // Reduce large cosine angles
+    // Skip fmod when the angle is already inside one turn
     @ModifyVariable(method = "cos", at = @At("HEAD"), ordinal = 0, argsOnly = true)
     private static float modifyCosRadians(float value) {
-        return value % TWO_PI;
+        return value > -TWO_PI && value < TWO_PI ? value : value % TWO_PI;
     }
 
-    // Reduce large sine angles
+    // Skip fmod when the angle is already inside one turn
     @ModifyVariable(method = "sin", at = @At("HEAD"), ordinal = 0, argsOnly = true)
     private static float modifySinRadians(float value) {
-        return value % TWO_PI;
+        return value > -TWO_PI && value < TWO_PI ? value : value % TWO_PI;
     }
 }
