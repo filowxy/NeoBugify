@@ -6,6 +6,17 @@ build/
 # NeoForge runtime
 run/
 
+# Local verification scripts and scratch tooling
+_verify/
+_tools/
+_work/
+_scratch/
+scripts/
+artifacts/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
 # IDE
 .idea/
 *.iml
