@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 @BugFix(id = "MC-176559", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(value = MultiPlayerGameMode.class, priority = 1010)
 public class MultiPlayerGameModeMixin {
+    // Fabric API also redirects here. WrapOperation is compatible
     @WrapOperation(method = "sameDestroyTarget", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;shouldCauseBlockBreakReset(Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean shouldCauseBlockBreakReset(ItemStack destroyingItem, ItemStack mainHandItem, Operation<Boolean> original) {
         return !isSameItemSameComponentsIgnoringDurability(destroyingItem, mainHandItem);

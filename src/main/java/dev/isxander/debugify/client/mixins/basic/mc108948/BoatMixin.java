@@ -19,13 +19,19 @@ public abstract class BoatMixin extends Entity {
         super(type, world);
     }
 
-    // Keep updating velocity on the client
+    /**
+     * when the boat is being handled by client, and the player isn't controlling it,
+     * it's movement is not calculated. creating de-sync between client and server.
+     */
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/vehicle/Boat;isControlledByLocalInstance()Z"))
     private boolean shouldUpdateVelocity(boolean isLogicalSideForUpdatingMovement) {
         return true;
     }
 
-    // Only animate paddles while locally controlled
+    /**
+     * still limit packets and stuff like that if not controlled because
+     * there is no need to send packets if the player isn't controlling it.
+     */
     @ModifyExpressionValue(method = "tick", at = @At(value = "FIELD", target = "Lnet/minecraft/world/level/Level;isClientSide:Z", ordinal = 1, opcode = Opcodes.GETFIELD))
     private boolean updatePaddles(boolean isClient) {
         return isClient && isControlledByLocalInstance();

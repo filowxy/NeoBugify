@@ -21,7 +21,10 @@ public abstract class ServerPlayerMixin extends Player {
         super(world, pos, yaw, gameProfile);
     }
 
-    // Also fixes MC-81773 and MC-206705
+    /**
+     * Also fixes
+     * <a href="https://bugs.mojang.com/browse/MC-81773">MC-81773</a>, <a href="https://bugs.mojang.com/browse/MC-206705">MC-206705</a>
+     */
     @Inject(method = "setGameMode", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;stopRiding()V"))
     private void onChangeToSpectator(GameType gameMode, CallbackInfoReturnable<Boolean> cir) {
         releaseUsingItem();

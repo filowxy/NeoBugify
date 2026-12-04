@@ -13,7 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 @BugFix(id = "MC-93018", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
 @Mixin(Animal.class)
 public class AnimalMixin {
-    // Only tamed wolves enter love mode
+    /**
+     * Only make wolves love player if they are tamed when fed
+     */
     @WrapWithCondition(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/Animal;setInLove(Lnet/minecraft/world/entity/player/Player;)V"))
     private boolean loveCondition(Animal animal, Player player) {
         if (animal instanceof Wolf wolf) {

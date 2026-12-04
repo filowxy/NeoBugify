@@ -14,7 +14,10 @@ import net.minecraft.world.inventory.Slot;
 @BugFix(id = "MC-80859", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(AbstractContainerScreen.class)
 public class AbstractContainerScreenMixin {
-    // Let rendering continue for a single dragged slot
+    /**
+     * If slots is size 1 then the inner method would run anyway and return so this just ignores the outer
+     * statement and lets it continue to the rendering therefore fixing the bug.
+     */
     @Redirect(method = "renderSlot", at = @At(value = "INVOKE", target = "Ljava/util/Set;contains(Ljava/lang/Object;)Z"))
     private boolean onQuickCraftCheck(Set<Slot> cursorDragSlots, Object slot) {
         if (cursorDragSlots.size() == 1) return false;

@@ -21,7 +21,9 @@ public abstract class FishingHookMixin extends ProjectileMixin {
         super(variant, world);
     }
 
-    // Record the pull as combat damage
+    /**
+     * notifies the combat tracker
+     */
     @Inject(method = "pullEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V"))
     private void onPullEntity(Entity entity, CallbackInfo ci) {
         if (entity instanceof LivingEntity livingEntity) {

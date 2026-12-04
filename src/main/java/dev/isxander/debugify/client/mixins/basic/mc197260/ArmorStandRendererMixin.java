@@ -22,6 +22,15 @@ public abstract class ArmorStandRendererMixin extends LivingEntityRendererMixin<
     @Unique
     private static final int[] debugify$LIGHT_OFFSETS = {-1, 2, 3};
 
+    /**
+     * Overrides the light level passed to the renderer, with the maximum of:
+     * <ul>
+     *     <li>The block below the armor stand</li>
+     *     <li>Bottom of the armor stand</li>
+     *     <li>Top of the armor stand</li>
+     *     <li>The block above the armor stand</li>
+     * </ul>
+     */
     @Override
     public int modifyLightLevel(int providedLightLevel, ArmorStand livingEntity, float f, float g, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider) {
         if (providedLightLevel >= LightTexture.FULL_BRIGHT) return providedLightLevel;

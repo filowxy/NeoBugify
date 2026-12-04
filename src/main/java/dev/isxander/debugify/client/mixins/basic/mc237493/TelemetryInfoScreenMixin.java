@@ -22,6 +22,10 @@ public class TelemetryInfoScreenMixin {
 
     @Shadow private TelemetryEventWidget telemetryEventWidget;
 
+    /**
+     * @author
+     * @reason
+     */
     @Overwrite
     private AbstractWidget createTelemetryCheckbox() {
         return ((DebugifyTelemetryAccessor) options).getTelemetryOption().createButton(options, 0, 0, 308, state -> telemetryEventWidget.onOptInChanged(state == DebugifyTelemetry.ALL));

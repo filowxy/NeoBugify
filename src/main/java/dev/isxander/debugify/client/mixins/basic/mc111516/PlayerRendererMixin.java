@@ -8,8 +8,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-// From RandomPatches by TheRandomLabs, MIT
-// https://github.com/TheRandomLabs/RandomPatches
+/**
+ * Taken from <a href="https://github.com/TheRandomLabs/RandomPatches">RandomPatches</a>
+ * under MIT license
+ * <br>
+ * Adapted to work in newer versions and a multi-loader environment and have better mixin compatibility
+ *
+ * @author TheRandomLabs
+ */
 @BugFix(id = "MC-111516", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(PlayerRenderer.class)
 public final class PlayerRendererMixin {

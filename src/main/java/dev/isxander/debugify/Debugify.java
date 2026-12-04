@@ -29,6 +29,10 @@ public class Debugify {
 
     private static String version;
 
+    /**
+     * Called from mixin plugin to manage
+     * disabled bug fixes
+     */
     public static void onPreInitialize() {
         CONFIG.preload();
         Mixins.registerErrorHandlerClass(DebugifyErrorHandler.class.getName());
