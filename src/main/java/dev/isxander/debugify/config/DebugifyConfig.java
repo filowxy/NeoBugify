@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.config;
 
-import dev.isxander.debugify.Debugify;
-import dev.isxander.debugify.fixes.BugFixData;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
+import dev.isxander.debugify.Debugify;
+import dev.isxander.debugify.fixes.BugFixData;
 
 import java.nio.file.Files;
 import java.nio.file.Path;

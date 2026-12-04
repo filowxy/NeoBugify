@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.gui;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import dev.isxander.debugify.Debugify;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -12,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import com.mojang.blaze3d.vertex.PoseStack;
+
 import java.util.List;
 
 public class NoYACLScreen extends Screen {

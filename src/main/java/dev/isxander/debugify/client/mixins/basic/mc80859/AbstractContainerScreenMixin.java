@@ -3,13 +3,13 @@ package dev.isxander.debugify.client.mixins.basic.mc80859;
 
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Set;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
 
 @BugFix(id = "MC-80859", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(AbstractContainerScreen.class)

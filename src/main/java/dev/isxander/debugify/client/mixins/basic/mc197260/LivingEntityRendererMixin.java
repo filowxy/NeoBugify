@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.mixins.basic.mc197260;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import dev.isxander.debugify.client.helpers.mc197260.DebugifyLightProvider;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.LivingEntity;
-import com.mojang.blaze3d.vertex.PoseStack;
-import dev.isxander.debugify.client.helpers.mc197260.DebugifyLightProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;

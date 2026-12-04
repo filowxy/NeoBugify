@@ -5,15 +5,15 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
+import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.PatchedDataComponentMap;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.Objects;
-import net.minecraft.client.multiplayer.MultiPlayerGameMode;
-import net.minecraft.world.item.ItemStack;
 
 @BugFix(id = "MC-176559", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(value = MultiPlayerGameMode.class, priority = 1010)

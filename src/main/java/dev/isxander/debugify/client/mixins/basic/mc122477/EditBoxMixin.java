@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.mixins.basic.mc122477;
 
+import dev.isxander.debugify.client.helpers.mc122477.KeyboardPollCounter;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
-import dev.isxander.debugify.client.helpers.mc122477.KeyboardPollCounter;
 import dev.isxander.debugify.fixes.OS;
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;

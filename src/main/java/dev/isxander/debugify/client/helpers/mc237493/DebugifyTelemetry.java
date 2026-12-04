@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.helpers.mc237493;
 
-import java.util.Arrays;
-import java.util.Comparator;
-
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.OptionEnum;
+
+import java.util.Arrays;
+import java.util.Comparator;
 
 public enum DebugifyTelemetry implements OptionEnum {
     OFF(0, "options.telemetry.state.none", "neobugify.mc_237493.tooltip.off"),

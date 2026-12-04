@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.helpers.mc26757;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class TooltipWrapper {
     public static List<FormattedCharSequence> wrapTooltipLines(Screen screen, Font textRenderer, List<Component> lines) {

@@ -3,8 +3,8 @@ package dev.isxander.debugify.mixinplugin;
 
 import dev.isxander.debugify.Debugify;
 import dev.isxander.debugify.fixes.BugFix;
-import dev.isxander.debugify.fixes.FixCategory;
 import dev.isxander.debugify.fixes.BugFixData;
+import dev.isxander.debugify.fixes.FixCategory;
 import dev.isxander.debugify.fixes.OS;
 import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.tree.AnnotationNode;
