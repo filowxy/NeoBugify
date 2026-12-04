@@ -1,6 +1,4 @@
-/*
- * SPDX-License-Identifier: LGPL-3.0-only
- */
+// SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.mixins.gameplay.mc12829;
 
 import dev.isxander.debugify.client.DebugifyClient;

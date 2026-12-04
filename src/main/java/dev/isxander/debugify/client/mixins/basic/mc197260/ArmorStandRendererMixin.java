@@ -1,6 +1,4 @@
-/*
- * SPDX-License-Identifier: LGPL-3.0-only
- */
+// SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.mixins.basic.mc197260;
 
 import com.mojang.blaze3d.vertex.PoseStack;

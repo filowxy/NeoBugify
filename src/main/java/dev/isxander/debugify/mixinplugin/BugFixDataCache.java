@@ -1,6 +1,4 @@
-/*
- * SPDX-License-Identifier: LGPL-3.0-only
- */
+// SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.mixinplugin;
 
 import dev.isxander.debugify.fixes.BugFix;

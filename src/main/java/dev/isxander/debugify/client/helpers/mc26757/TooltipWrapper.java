@@ -1,6 +1,4 @@
-/*
- * SPDX-License-Identifier: LGPL-3.0-only
- */
+// SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.client.helpers.mc26757;
 
 import java.util.ArrayList;

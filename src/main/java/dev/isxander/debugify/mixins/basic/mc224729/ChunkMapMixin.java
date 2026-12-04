@@ -1,6 +1,4 @@
-/*
- * SPDX-License-Identifier: LGPL-3.0-only
- */
+// SPDX-License-Identifier: LGPL-3.0-only
 package dev.isxander.debugify.mixins.basic.mc224729;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
