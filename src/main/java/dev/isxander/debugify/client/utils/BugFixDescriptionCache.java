@@ -63,8 +63,12 @@ public class BugFixDescriptionCache {
         }
 
         CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
-                .thenRun(() -> {
-                    save();
+                .whenComplete((unused, throwable) -> {
+                    if (throwable == null) {
+                        save();
+                    } else {
+                        Debugify.LOGGER.warn("Failed to cache bug descriptions", throwable);
+                    }
                     executor.shutdown();
                 });
     }
