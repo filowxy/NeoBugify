@@ -22,27 +22,15 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Slice;
 
-/**
- * Fixes the offsets for 2x2 saplings at starting height
- * fixing <a href="https://bugs.mojang.com/browse/MC-8187">MC-8187</a>.
- * <p>
- * This code is provided as-is minus differences in mappings by Ampflower.
- * <p>
- * Original mod: <a href="https://modrinth.com/mod/8187">{@literal flwr-8187}</a>
- * <sup>(<a href="https://github.com/Modflower/8187">GitHub</a>)</sup>.
- *
- * @author Ampflower
- * @since 1.20.1+1.2
- **/
+// Fixes MC-8187, offsets for 2x2 saplings at starting height
+// Original mod: flwr-8187 by Ampflower
+// https://modrinth.com/mod/8187
+// https://github.com/Modflower/8187
 @BugFix(id = "MC-8187", category = FixCategory.GAMEPLAY, env = BugFix.Env.SERVER, modConflicts = "flwr-8187")
 @Mixin(TreeFeature.class)
 public class MixinTreeFeature {
-	/**
-	 * Corrects the starting value if the trunk's minimum size is {@literal 1}
-	 * and the starting value is {@literal -1} by returning {@literal 0}.
-	 * <p>
-	 * I should note there: This isn't <em>an optimal bugfix</em> as it is possible for poorly implemented 3x3 trees to erroneously check only a 2x2.
-	 */
+	// Turn -1 into 0 when the trunk minimum size is 1
+	// Known ceiling: poorly implemented 3x3 trees may be checked as 2x2
 	@SuppressWarnings("MethodMayBeStatic") // Not applicable
 	@ModifyVariable(method = "getMaxFreeTreeHeight",
 			at = @At(value = "STORE", ordinal = 0),
@@ -52,9 +40,7 @@ public class MixinTreeFeature {
 		return fixOffsetImpl(startValue, i, config);
 	}
 
-	/**
-	 * Redirects to {@link #fixOffsetImpl(int, int, TreeConfiguration)}
-	 */
+	// Apply the same correction to the second captured variable
 	@SuppressWarnings("MethodMayBeStatic") // Not applicable
 	@ModifyVariable(method = "getMaxFreeTreeHeight",
 			at = @At(value = "STORE", ordinal = 0),
