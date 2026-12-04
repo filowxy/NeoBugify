@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -31,19 +32,23 @@ public class MultiPlayerGameModeMixin {
         } else if (stack1.isEmpty() && stack2.isEmpty()) {
             return true;
         } else {
-            int damage1 = stack1.getDamageValue();
-            int damage2 = stack2.getDamageValue();
-            stack1.setDamageValue(0);
-            stack2.setDamageValue(0);
-
             PatchedDataComponentMap components1 = ((ItemStackAccessor) (Object) stack1).getComponents();
             PatchedDataComponentMap components2 = ((ItemStackAccessor) (Object) stack2).getComponents();
-            boolean comparison = Objects.equals(components1, components2);
+            if (Objects.equals(components1, components2)) return true;
 
-            stack1.setDamageValue(damage1);
-            stack2.setDamageValue(damage2);
+            var patch1 = ((PatchedDataComponentMapAccessor) (Object) components1).getPatch();
+            var patch2 = ((PatchedDataComponentMapAccessor) (Object) components2).getPatch();
+            int otherComponents1 = patch1.size() - (patch1.containsKey(DataComponents.DAMAGE) ? 1 : 0);
+            int otherComponents2 = patch2.size() - (patch2.containsKey(DataComponents.DAMAGE) ? 1 : 0);
+            if (otherComponents1 != otherComponents2) return false;
+            if (otherComponents1 == 0) return true;
 
-            return comparison;
+            // Ignore damage while comparing the remaining patched components
+            for (var entry : patch1.entrySet()) {
+                if (entry.getKey() == DataComponents.DAMAGE) continue;
+                if (!Objects.equals(entry.getValue(), patch2.get(entry.getKey()))) return false;
+            }
+            return true;
         }
     }
 }
