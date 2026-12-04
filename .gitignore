@@ -18,10 +18,11 @@ logs/
 hs_err_pid*.log
 replay_pid*.log
 
-# IDE
+# IDE and local agent skills
 .idea/
 *.iml
 .vscode/
+.trae/
 .classpath
 .project
 .settings/
