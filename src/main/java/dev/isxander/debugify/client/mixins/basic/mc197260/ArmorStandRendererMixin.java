@@ -7,28 +7,39 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 
-import java.util.stream.IntStream;
 import net.minecraft.client.model.ArmorStandArmorModel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ArmorStandRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LightLayer;
 
 @BugFix(id = "MC-197260", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
 @Mixin(ArmorStandRenderer.class)
 public abstract class ArmorStandRendererMixin extends LivingEntityRendererMixin<ArmorStand, ArmorStandArmorModel> {
+    @Unique
+    private static final int[] debugify$LIGHT_OFFSETS = {-1, 2, 3};
 
     @Override
     public int modifyLightLevel(int providedLightLevel, ArmorStand livingEntity, float f, float g, PoseStack matrixStack, MultiBufferSource vertexConsumerProvider) {
-        return Math.max(providedLightLevel, IntStream.of(-1, 2, 3)
-                .map(operand -> {
-                    BlockPos pos = livingEntity.blockPosition().offset(0, operand, 0);
-                    return LightTexture.pack(livingEntity.level().getBrightness(LightLayer.BLOCK, pos), livingEntity.level().getBrightness(LightLayer.SKY, pos));
-                })
-                .max().orElse(providedLightLevel)
-        );
+        if (providedLightLevel >= LightTexture.FULL_BRIGHT) return providedLightLevel;
+
+        BlockPos base = livingEntity.blockPosition();
+        LevelReader level = livingEntity.level();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        int brightest = providedLightLevel;
+
+        for (int offset : debugify$LIGHT_OFFSETS) {
+            pos.set(base.getX(), base.getY() + offset, base.getZ());
+            int block = level.getBrightness(LightLayer.BLOCK, pos);
+            int sky = level.getBrightness(LightLayer.SKY, pos);
+            brightest = Math.max(brightest, LightTexture.pack(block, sky));
+        }
+
+        return brightest;
     }
 }
