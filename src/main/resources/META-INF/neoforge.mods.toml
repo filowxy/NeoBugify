@@ -1,0 +1,63 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+# NeoBugify is distributed under the GNU Lesser General Public License v3.0 only.
+license = "LGPL-3.0-only"
+issueTrackerURL = "https://bugs.mojang.com/"
+
+[[mods]]
+modId = "neobugify"
+version = "${version}"
+displayName = "NeoBugify"
+logoFile = "neobugify.png"
+authors = "filowxy"
+description = '''
+NeoBugify fixes bugs reported on the Minecraft bug tracker. Each fix is individually
+toggleable and links to its bug report with a plain explanation of what it changes.
+
+Fixes are grouped into Basic, Gameplay and Misc categories. Gameplay fixes are disabled
+by default in multiplayer unless you opt in, as some of them may be an unfair advantage.
+
+NeoBugify is a modified version of Debugify 1.21.1+1.0 by isXander. It is not affiliated
+with or endorsed by the original author. The modification notice and third party notices
+are in the NOTICE file shipped with the mod.
+
+Distributed under the GNU Lesser General Public License version 3 only.
+
+Debugify's code was itself based on:
+j-Tai's TieFix - Code used licensed under LGPLv3
+FlashyReese's Sodium Extra - Code used licensed under LGPLv3
+Ampflower's 2x2 Surrounded Saplings Fix - Code used licensed under Zlib
+'''
+
+[[mixins]]
+config = "neobugify.mixins.json"
+
+[[mixins]]
+config = "neobugify.client.mixins.json"
+
+# Telemetry widget content classes and Options.FieldAccess are package private.
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
+
+# Widen these ranges only after testing the mixin targets on the new versions.
+[[dependencies.neobugify]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,21.2.0)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.neobugify]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+# Optional: only needed for the config screen, the mod works without it.
+[[dependencies.neobugify]]
+modId = "yet_another_config_lib_v3"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "CLIENT"

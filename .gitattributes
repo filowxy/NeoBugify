@@ -1,0 +1,9 @@
+# Keep license text byte-identical
+* text=auto eol=lf
+LICENSE -text
+NOTICE -text
+
+# Binary files.
+*.jar binary
+*.png binary
+*.zip binary

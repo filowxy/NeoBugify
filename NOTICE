@@ -1,0 +1,33 @@
+NeoBugify
+=========
+
+NeoBugify is a modified version of Debugify 1.21.1+1.0 by isXander
+(https://github.com/isXander/Debugify), from the archive/1.21 branch.
+It is not affiliated with or endorsed by the original author.
+
+Modified on 26 September 2026: ported to NeoForge 21.1 and renamed to
+NeoBugify. Original copyright and license notices remain in the source.
+
+Licensed under the GNU Lesser General Public License v3.0 only.
+The full license text is in LICENSE. This program is distributed without
+any warranty; see the license for details.
+
+
+Third party notices
+-------------------
+
+  j-Tai's TieFix                          LGPLv3
+  FlashyReese's Sodium Extra              LGPLv3
+  Ampflower's 2x2 Surrounded Saplings Fix Zlib
+
+MixinTreeFeature.java is Copyright (C) 2023 Ampflower and remains under
+the Zlib license with its original notice intact.
+
+
+Corresponding source
+--------------------
+
+The complete corresponding source is available in the project repository
+and in the NeoBugify-<version>-sources.jar produced by the build. Anyone
+conveying the compiled mod must also convey the corresponding source under
+the same license.
